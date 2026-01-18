@@ -1,0 +1,221 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+
+% =========================
+% THÈME
+% =========================
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% =========================
+% LANGUE & ENCODAGE
+% =========================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+% =========================
+% PACKAGES
+% =========================
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{listings}
+
+% =========================
+% CONFIG LISTINGS
+% =========================
+\definecolor{codebg}{RGB}{245,245,245}
+
+\lstset{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small,
+  frame=single,
+  breaklines=true,
+  showstringspaces=false
+}
+
+% ===== DÉFINITION YAML (IMPORTANT) =====
+\lstdefinelanguage{yaml}{
+  keywords={true,false,null,y,n},
+  keywordstyle=\color{blue}\bfseries,
+  sensitive=false,
+  comment=[l]{\#},
+  commentstyle=\color{gray},
+  stringstyle=\color{red},
+  morestring=[b]',
+  morestring=[b]"
+}
+
+% =========================
+% INFOS
+% =========================
+\title{Introduction au CI/CD}
+\subtitle{Intégration Continue et Déploiement/Livraison Continue}
+\author{DevOps / SysAdmin}
+\institute{Formation Informatique}
+\date{\today}
+
+\begin{document}
+
+% =========================
+% TITRE
+% =========================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% =========================
+% DÉFINITION
+% =========================
+\begin{frame}{Qu’est-ce que le CI/CD ?}
+CI/CD signifie :
+\begin{itemize}
+  \item \textbf{CI} : Intégration Continue
+  \item \textbf{CD} : Livraison Continue / Déploiement Continu
+\end{itemize}
+
+\vspace{0.3cm}
+
+Il permet :
+\begin{itemize}
+  \item Tests automatiques
+  \item Déploiements automatiques
+  \item Détection rapide des bugs
+\end{itemize}
+\end{frame}
+
+% =========================
+% POURQUOI
+% =========================
+\begin{frame}{Pourquoi utiliser le CI/CD ?}
+\begin{itemize}
+  \item Déployer plus vite
+  \item Réduire les erreurs humaines
+  \item Automatiser les tâches répétitives
+  \item Améliorer la qualité du code
+\end{itemize}
+\end{frame}
+
+% =========================
+% FONCTIONNEMENT
+% =========================
+\begin{frame}{Fonctionnement avec Git}
+À chaque push :
+\begin{enumerate}
+  \item Git détecte le changement
+  \item Le pipeline CI/CD démarre
+  \item Les tests sont exécutés
+  \item Le déploiement est lancé
+\end{enumerate}
+\end{frame}
+
+% =========================
+% SCHÉMA
+% =========================
+\begin{frame}{Flux CI/CD}
+\begin{center}
+\begin{tikzpicture}[node distance=2.5cm]
+\node (dev) [draw, rectangle] {Developer};
+\node (git) [draw, rectangle, right of=dev] {Git Repository};
+\node (ci) [draw, rectangle, right of=git] {Pipeline CI/CD};
+
+\draw[->] (dev) -- node[above]{push} (git);
+\draw[->] (git) -- node[above]{trigger} (ci);
+\end{tikzpicture}
+\end{center}
+
+Test $\rightarrow$ Build $\rightarrow$ Deploy
+\end{frame}
+
+% =========================
+% SERVICES
+% =========================
+\begin{frame}{Services CI/CD}
+\begin{itemize}
+  \item GitHub Actions
+  \item GitLab CI/CD
+  \item CircleCI
+  \item Travis CI
+  \item Azure Pipelines
+\end{itemize}
+\end{frame}
+
+% =========================
+% CONCEPTS
+% =========================
+\begin{frame}{Concepts clés}
+\begin{itemize}
+  \item Workflow
+  \item Job
+  \item Step
+  \item Runner
+  \item Trigger
+\end{itemize}
+\end{frame}
+
+% =========================
+% JOB
+% =========================
+\begin{frame}[fragile]{Exemple : Job GitHub Actions}
+\begin{lstlisting}[language=yaml]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Run tests
+        run: npm test
+\end{lstlisting}
+\end{frame}
+
+% =========================
+% TRIGGERS
+% =========================
+\begin{frame}[fragile]{Déclencheurs}
+\begin{lstlisting}[language=yaml]
+on:
+  push:
+  pull_request:
+\end{lstlisting}
+\end{frame}
+
+% =========================
+% VARIABLES
+% =========================
+\begin{frame}[fragile]{Variables et Secrets}
+\begin{lstlisting}[language=yaml]
+env:
+  NODE_ENV: production
+  API_KEY: SECRET_API_KEY
+\end{lstlisting}
+
+\begin{itemize}
+  \item Variables : paramètres
+  \item Secrets : mots de passe / clés API
+\end{itemize}
+\end{frame}
+
+% =========================
+% BONNES PRATIQUES
+% =========================
+\begin{frame}{Bonnes pratiques}
+\begin{itemize}
+  \item Automatiser progressivement
+  \item Lire les logs
+  \item Ne jamais exposer les secrets
+  \item Tester avant deployer
+\end{itemize}
+\end{frame}
+
+% =========================
+% CONCLUSION
+% =========================
+\begin{frame}{Conclusion}
+\begin{block}{A retenir}
+Le CI/CD permet des deploiements rapides, fiables et automatises.
+\end{block}
+
+Meme un petit projet beneficie du CI/CD 
+\end{frame}
+
+\end{document}

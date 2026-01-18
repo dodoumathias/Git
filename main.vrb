@@ -1,0 +1,11 @@
+\frametitle{Variables et Secrets}
+\begin{lstlisting}[language=yaml]
+env:
+  NODE_ENV: production
+  API_KEY: SECRET_API_KEY
+\end{lstlisting}
+
+\begin{itemize}
+  \item Variables : paramètres
+  \item Secrets : mots de passe / clés API
+\end{itemize}
